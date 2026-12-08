@@ -9,10 +9,10 @@ Proyecto educativo en desarrollo progresivo por niveles de aprendizaje.
 
 | Capa | Tecnología |
 |------|-----------|
-| Frontend | Nuxt 4, Vue 3, Node.js 20+ |
-| Backend | Python 3.11+, FastAPI, Uvicorn |
+| Frontend | Nuxt 4, Vue 3, Node.js 24+, Bun 1.4+ |
+| Backend | Python 3.15+, FastAPI, Uvicorn |
 | Control de versiones | Git, GitHub |
-| Entorno | Ejecución local sin Docker (niveles 0-1) |
+| Entorno | Ejecución local sin Docker (niveles 0-5) |
 
 ## Estructura del proyecto
 
@@ -20,17 +20,34 @@ Proyecto educativo en desarrollo progresivo por niveles de aprendizaje.
 data-analysis-platform/
 ├── specs/                  # Especificaciones por nivel (spec primero)
 │   ├── 001-preparacion-entorno/
-│   └── 002-interfaz-frontend/
+│   ├── 002-interfaz-frontend/
+│   ├── 003-api-fastapi/
+│   ├── 004-conexion-frontend-backend/
+│   ├── 005-gestion-datos-frontend/
+│   └── 006-procesar-csv-json-pandas/
 ├── frontend/               # Aplicación Nuxt (cliente)
 │   ├── app/
-│   │   └── app.vue         # Componente raíz
+│   │   ├── components/     # Componentes Vue (AppHeader, DatasetList, FileUpload, etc.)
+│   │   ├── composables/    # Composables (useApi, useDatasets, useUpload)
+│   │   ├── pages/          # Páginas (index.vue)
+│   │   └── layouts/        # Layouts (default.vue)
 │   ├── nuxt.config.ts      # Configuración de Nuxt
 │   └── package.json        # Dependencias del frontend
 ├── backend/                # API FastAPI (servidor)
 │   ├── app/
-│   │   └── main.py         # Aplicación FastAPI
+│   │   ├── main.py         # Aplicación FastAPI
+│   │   ├── models/         # Modelos Pydantic (dataset.py)
+│   │   └── routers/        # Routers (datasets.py, upload.py)
 │   ├── requirements.txt    # Dependencias Python
 │   └── venv/               # Entorno virtual (no subir a Git)
+├── docs/                   # Documentación de conceptos por nivel
+│   ├── constitución.md     # 6 principios innegociables
+│   ├── conceptos-nivel-0.md
+│   ├── conceptos-nivel-1.md
+│   ├── conceptos-nivel-2.md
+│   ├── conceptos-nivel-3.md
+│   ├── conceptos-nivel-4.md
+│   └── conceptos-nivel-5.md
 ├── .agents/skills/         # Skills del agente (fastapi, nuxt, accessibility, seo, find-skills)
 ├── .opencode/              # Comandos y configuración de OpenCode
 ├── docker-compose.yml      # Docker (solo futuras etapas)
@@ -47,7 +64,7 @@ data-analysis-platform/
 ### Backend
 ```bash
 cd backend
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
@@ -56,8 +73,15 @@ uvicorn app.main:app --reload
 ### Frontend
 ```bash
 cd frontend
-npm install
-npm run dev
+bun install
+bun run dev
+```
+
+### Atajos desde la raíz
+```bash
+bun run install:all   # frontend + venv del backend
+bun run dev:backend   # http://localhost:8000
+bun run dev:frontend  # http://localhost:3000
 ```
 
 ## Endpoints del backend
@@ -66,7 +90,14 @@ npm run dev
 |--------|------|-------------|
 | GET | / | Mensaje de bienvenida |
 | GET | /health | Estado del servidor |
+| GET | /api/health | Estado de la API (con app_name, version, response_date) |
 | GET | /docs | Documentación Swagger |
+| GET | /api/datasets | Lista todos los datasets |
+| GET | /api/datasets/{id} | Obtiene un dataset |
+| POST | /api/datasets | Crea un dataset |
+| PUT | /api/datasets/{id} | Actualiza un dataset (reemplazo completo) |
+| DELETE | /api/datasets/{id} | Elimina un dataset |
+| POST | /api/datasets/upload | Sube un archivo CSV/JSON y devuelve un resumen con Pandas |
 
 ## Variables de entorno
 
@@ -83,8 +114,8 @@ Ver `.env.example`. Necesarias:
 - Separación estricta entre `frontend/` y `backend/`
 - Nombres de archivos en snake_case (Python) y kebab-case (componentes Vue)
 - Respetar la estructura de carpetas existente
-- **NO hacer commit ni push a GitHub sin preguntar antes al usuario**
-- **Actualizar `CHANGELOG.md` con cada commit o versionado** (entrada con hash corto, categoría y enlace)
+- **No hacer commit ni push**: solo recomendar mensajes de commit para que el usuario los ejecute
+- **Actualizar `CHANGELOG.md` con cada commit o versionado** (entrada con hash corto, categoría y enlace), excepto el propio commit que actualiza el changelog (no se agrega a sí mismo)
 
 ## 📐 Spec primero
 
@@ -119,19 +150,25 @@ Reglas de uso:
 - Mantén breve (máximo ~50 líneas): resume o elimina lo que no aporte.
 - No guardes nunca datos sensibles (claves, tokens, datos personales).
 
-## Límites del nivel 1
+## Niveles completados
 
-- NO conectar frontend con backend
-- NO procesar archivos CSV (solo selección y validación visual)
-- NO enviar el archivo a ningún servidor
-- NO usar librerías de gráficos (placeholder con texto)
-- NO tests automatizados (este nivel se verifica manualmente)
-- NO usar bases de datos
+| Nivel | Spec | Estado | Descripción |
+|-------|------|--------|-------------|
+| 0 | 001 | ✅ Completado | Preparación del entorno |
+| 1 | 002 | ✅ Completado | Interfaz frontend estática |
+| 2 | 003 | ✅ Completado | Backend FastAPI con CRUD de datasets |
+| 3 | 004 | ✅ Completado | Conexión frontend-backend (CORS, useApi) |
+| 4 | 005 | ✅ Completado | Gestión de datos desde el frontend (CRUD) |
+| 5 | 006 | ✅ Completado | Procesar CSV/JSON con Pandas |
+
+## Límites generales
+
+- NO usar bases de datos *(temporal: por ahora)*
 - NO añadir autenticación
-- NO usar Docker
+- NO usar Docker *(temporal: por ahora)*
 - NO añadir funcionalidades fuera del alcance de la spec
 - ✅ Siempre: actualizar `MEMORY.md` al terminar cada tarea.
-- ⚠️ Pregunta antes: crear archivos nuevos, cambiar el formato de los datos guardados, hacer commit o push.
+- ⚠️ Pregunta antes: crear archivos nuevos, cambiar el formato de los datos guardados.
 
 ## Verificación
 
@@ -139,5 +176,15 @@ Antes de dar por terminado cualquier cambio:
 1. Backend responde en http://localhost:8000/
 2. Frontend responde en http://localhost:3000/
 3. Documentación API disponible en http://localhost:8000/docs
-4. `git status` limpio (sin cambios sin commitear)
+4. `git status` revisado: cambios pendientes identificados y mensajes de commit propuestos
 5. MCP conectado *(solo si cambió `opencode.json`)*: desde la raíz, `opencode mcp list` → `✓ context7 connected`
+
+## Dependencias del backend
+
+| Paquete | Versión | Nivel |
+|---------|---------|-------|
+| fastapi | ≥0.100 | 2 |
+| uvicorn | ≥0.20 | 2 |
+| pydantic | ≥2.0 | 2 |
+| pandas | ≥2.1 | 5 |
+| python-multipart | ≥0.0.9 | 5 |

@@ -15,8 +15,9 @@ data-analysis-platform/
 
 ## Requisitos
 
-- Python 3.11+
-- Node.js 20+
+- Python 3.15+ (probado con 3.15.0)
+- Node.js 24+ (probado con v24.23.0)
+- Bun 1.4+ (probado con 1.4.5; opcional si usas npm)
 
 ## Configuración inicial
 
@@ -35,10 +36,10 @@ cp .env.example .env
 
 ### 3. Backend
 
-En Ubuntu/Debian instala primero el paquete `python3.12-venv` (si no, `python3 -m venv` falla por falta de `ensurepip`):
+En Ubuntu/Debian instala primero el meta-paquete `python3-venv` (si no, `python3 -m venv` falla por falta de `ensurepip`). El paquete `-venv` debe coincidir con tu versión de `python3` (`python3 --version`):
 
 ```bash
-sudo apt install python3.12-venv
+sudo apt install python3-venv
 ```
 
 ```bash
@@ -50,6 +51,16 @@ uvicorn app.main:app --reload
 ```
 
 ### 4. Frontend
+
+Con bun (recomendado):
+
+```bash
+cd frontend
+bun install
+bun run dev
+```
+
+O con npm:
 
 ```bash
 cd frontend
