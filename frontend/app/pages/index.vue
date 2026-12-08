@@ -24,6 +24,7 @@ interface EstadoApi {
 }
 
 const { datos, cargando, error, pedir } = useApi<EstadoApi>('http://localhost:8000/api/health')
+// prueba para que la api marque error
 const { datos: datosE, cargando: cargandoE, error: errorE, pedir: pedirE } = useApi<EstadoApi>('error')
 
 // Nivel 4: gestión de datasets (RF-01, RF-06..RF-10)
@@ -201,7 +202,7 @@ function alCancelar() {
     </section>
 
     <section id="estado-api-error" class="seccion">
-      <h2>Estado de la API con error</h2>
+      <h2>Estado de la API (con error solo de prueba)</h2>
       <p class="seccion__intro">
         Esta sección hace una petición real al backend y muestra su respuesta.
       </p>
