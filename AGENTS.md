@@ -9,10 +9,10 @@ Proyecto educativo en desarrollo progresivo por niveles de aprendizaje.
 
 | Capa | Tecnología |
 |------|-----------|
-| Frontend | Nuxt 4, Vue 3, Node.js 20+ |
-| Backend | Python 3.11+, FastAPI, Uvicorn |
+| Frontend | Nuxt 4, Vue 3, Node.js 24+, Bun 1.4+ |
+| Backend | Python 3.15+, FastAPI, Uvicorn |
 | Control de versiones | Git, GitHub |
-| Entorno | Ejecución local sin Docker (niveles 0-1) |
+| Entorno | Ejecución local sin Docker (niveles 0-5) |
 
 ## Estructura del proyecto
 
@@ -64,7 +64,7 @@ data-analysis-platform/
 ### Backend
 ```bash
 cd backend
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
@@ -73,8 +73,15 @@ uvicorn app.main:app --reload
 ### Frontend
 ```bash
 cd frontend
-npm install
-npm run dev
+bun install
+bun run dev
+```
+
+### Atajos desde la raíz
+```bash
+bun run install:all   # frontend + venv del backend
+bun run dev:backend   # http://localhost:8000
+bun run dev:frontend  # http://localhost:3000
 ```
 
 ## Endpoints del backend
@@ -107,8 +114,8 @@ Ver `.env.example`. Necesarias:
 - Separación estricta entre `frontend/` y `backend/`
 - Nombres de archivos en snake_case (Python) y kebab-case (componentes Vue)
 - Respetar la estructura de carpetas existente
-- **NO hacer commit ni push a GitHub sin preguntar antes al usuario**
-- **Actualizar `CHANGELOG.md` con cada commit o versionado** (entrada con hash corto, categoría y enlace)
+- **No hacer commit ni push**: solo recomendar mensajes de commit para que el usuario los ejecute
+- **Actualizar `CHANGELOG.md` con cada commit o versionado** (entrada con hash corto, categoría y enlace), excepto el propio commit que actualiza el changelog (no se agrega a sí mismo)
 
 ## 📐 Spec primero
 
@@ -156,12 +163,12 @@ Reglas de uso:
 
 ## Límites generales
 
-- NO usar bases de datos
+- NO usar bases de datos *(temporal: por ahora)*
 - NO añadir autenticación
-- NO usar Docker
+- NO usar Docker *(temporal: por ahora)*
 - NO añadir funcionalidades fuera del alcance de la spec
 - ✅ Siempre: actualizar `MEMORY.md` al terminar cada tarea.
-- ⚠️ Pregunta antes: crear archivos nuevos, cambiar el formato de los datos guardados, hacer commit o push.
+- ⚠️ Pregunta antes: crear archivos nuevos, cambiar el formato de los datos guardados.
 
 ## Verificación
 
@@ -169,7 +176,7 @@ Antes de dar por terminado cualquier cambio:
 1. Backend responde en http://localhost:8000/
 2. Frontend responde en http://localhost:3000/
 3. Documentación API disponible en http://localhost:8000/docs
-4. `git status` limpio (sin cambios sin commitear)
+4. `git status` revisado: cambios pendientes identificados y mensajes de commit propuestos
 5. MCP conectado *(solo si cambió `opencode.json`)*: desde la raíz, `opencode mcp list` → `✓ context7 connected`
 
 ## Dependencias del backend
