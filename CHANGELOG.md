@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased](https://github.com/ciretorres/data-analysis-platform/compare/v1.2.0...HEAD)
+## [Unreleased](https://github.com/ciretorres/data-analysis-platform/compare/v1.3.0...HEAD)
+
+## [1.3.0](https://github.com/ciretorres/data-analysis-platform/releases/tag/v1.3.0) (2026-12-08)
 
 ### ✨ Features
 
@@ -14,6 +16,13 @@
 
 ### 📦 Other Changes
 
+- docs: añadiendo plantilla de AGENTS.md y prompt principal [`6034b99`](https://github.com/ciretorres/data-analysis-platform/commit/6034b99)
+- docs: reorganizando la documentación por carpetas [`6ecd29b`](https://github.com/ciretorres/data-analysis-platform/commit/6ecd29b)
+- docs: actualizando AGENTS.md [`b20083a`](https://github.com/ciretorres/data-analysis-platform/commit/b20083a)
+- test: marcando la sección de error de la API como prueba [`d93cedb`](https://github.com/ciretorres/data-analysis-platform/commit/d93cedb)
+- docs: condensando las notas de MEMORY.md [`1fc15ad`](https://github.com/ciretorres/data-analysis-platform/commit/1fc15ad)
+- chore: migrando el frontend de npm a bun [`702de46`](https://github.com/ciretorres/data-analysis-platform/commit/702de46)
+- docs: actualizando requisitos y comandos de instalación [`5bb2de4`](https://github.com/ciretorres/data-analysis-platform/commit/5bb2de4)
 - docs: añadir spec, plan y tasks del nivel 5 [`4df3f53`](https://github.com/ciretorres/data-analysis-platform/commit/4df3f53)
 - docs: documentar los conceptos del nivel 5 [`52335c7`](https://github.com/ciretorres/data-analysis-platform/commit/52335c7)
 - docs: actualizar AGENTS.md y MEMORY.md [`086dac7`](https://github.com/ciretorres/data-analysis-platform/commit/086dac7)
